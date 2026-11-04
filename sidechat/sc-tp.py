@@ -108,7 +108,7 @@ elif tool_name == "run_command":
         # The model also claims there's clutter so let's clean things up
         before_rows = before.split('\n')
         after = run(["tmux", "capture-pane", "-t", pane, "-p"]).stdout
-        after_rows = after.ssplit('\n')
+        after_rows = after.split('\n')
         ix = 0
 
         for row in before_rows:
