@@ -38,7 +38,13 @@ else
     if [[ -z "$pybin" ]]; then 
       pybin=$(python3 -msite --user-base)"/bin"
     fi
-    sd="$pybin/sd"
+    sd="$insdir/sd"
+    if [[ ! -x "$sd" ]]; then
+        # uv/pipx put tool executables elsewhere; prefer their real location
+        uvbin=$(command -v uv) && sd=$(dirname "$uvbin")/sd
+        [[ -x "$sd" ]] || sd=$(command -v sd || true)
+    fi
+    [[ -x "$sd" ]] || sd="$pybin/sd"
 fi
 
 trap 'echo "Error on line $LINENO"; read -rp "Press enter to exit..."; exit 1' ERR
