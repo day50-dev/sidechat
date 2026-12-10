@@ -119,9 +119,10 @@ elif tool_name == "run_command":
 
         after_rows = after_rows[ix:]
 
+        # Models keep complaining its mangled so we are very explicit
         rpc({
             "ok": True, 
-            "stdout": after_rows.join('\n')
+            "stdout": f"Capture of the tmux pane after running your command:\n```tmux\n{after_rows.join('\n')}\n```"
         })
 
 elif tool_name == "edit_file":
