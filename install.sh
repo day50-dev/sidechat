@@ -72,7 +72,8 @@ done
 for pkg in mansnip llcat streamdown; do
     echo "  ✅ $pkg"
     if ! $PIPINSTALL $pkg &> /dev/null; then
-        if $PIPLIST |& grep $pkg >/dev/null; then
+        # bash doesn't support |& (stderr merge); redirect explicitly
+        if $PIPLIST 2>&1 | grep -q "^$pkg"; then
             $PIPUPGRADE $pkg
         fi
     fi
